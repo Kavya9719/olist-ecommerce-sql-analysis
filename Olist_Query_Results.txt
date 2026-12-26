@@ -1,0 +1,211 @@
+OLIST E-COMMERCE MARKETPLACE ANALYSIS
+SQL QUERY RESULTS
+==================================
+
+Dataset: Olist Brazilian E-Commerce Public Dataset
+Database: SQLite
+
+IMPORTANT NOTES
+---------------
+1. These are the outputs shared from the completed SQLite session and the
+   earlier RFM analysis. They have been consolidated into one results file.
+2. The local database was not available in this chat for an independent
+   rerun. The figures below reproduce the results supplied from your run.
+3. Product revenue means SUM(order_items.price), excluding freight unless
+   freight is shown separately.
+4. In the first query, Total_Customers is the original query alias for
+   distinct customer_id records. The separate Unique_Customers query uses
+   customer_unique_id to count unique buyers.
+5. RFM monetary value is based on payment_value.
+
+------------------------------------------------------------
+1. OVERALL MARKETPLACE PERFORMANCE
+------------------------------------------------------------
+
+Total_Orders          : 98,666
+Total_Customers       : 98,666
+Total_Product_Revenue : 13,591,643.70
+Total_Freight         : 2,251,909.54
+Average_Item_Value    : 120.65
+
+------------------------------------------------------------
+2. UNIQUE BUYERS
+------------------------------------------------------------
+
+Unique_Customers : 95,420
+
+------------------------------------------------------------
+3. ORDER STATUS DISTRIBUTION
+------------------------------------------------------------
+
+order_status   Total_Orders   Percentage
+-------------  ------------   ----------
+delivered      96,478         97.02
+shipped         1,107          1.11
+canceled          625          0.63
+unavailable       609          0.61
+invoiced          314          0.32
+processing        301          0.30
+created             5          0.01
+approved            2          0.00
+
+------------------------------------------------------------
+4. MONTHLY REVENUE TREND
+Delivered orders; revenue excludes freight.
+
+Month      Total_Orders   Revenue
+---------  ------------   ------------
+2016-09              1       134.97
+2016-10            265    40,325.11
+2016-12              1        10.90
+2017-01            750   111,798.36
+2017-02          1,653   234,223.40
+2017-03          2,546   359,198.85
+2017-04          2,303   340,669.68
+2017-05          3,546   489,338.25
+2017-06          3,135   421,923.37
+2017-07          3,872   481,604.52
+2017-08          4,193   554,699.70
+2017-09          4,150   607,399.67
+2017-10          4,478   648,247.65
+2017-11          7,289   987,765.37
+2017-12          5,513   726,033.19
+2018-01          7,069   924,645.00
+2018-02          6,555   826,437.13
+2018-03          7,003   953,356.25
+2018-04          6,798   973,534.09
+2018-05          6,749   977,544.69
+2018-06          6,099   856,077.86
+2018-07          6,159   867,953.46
+2018-08          6,351   838,576.64
+
+------------------------------------------------------------
+5. DELIVERY PERFORMANCE
+------------------------------------------------------------
+
+Delivered_Orders             : 96,478
+Late_Deliveries               : 7,826
+Average_Days_Vs_Estimate      : -11.18
+
+Interpretation: 7,826 delivered orders were later than the estimated
+delivery date. The average of -11.18 days means delivery was, on average,
+11.18 days earlier than the estimated date.
+
+------------------------------------------------------------
+6. CUSTOMER SATISFACTION VS DELIVERY
+------------------------------------------------------------
+
+Delivery_Result   Total_Orders   Average_Review_Score
+----------------  ------------   --------------------
+Late                    7,661           2.57
+On Time                88,171           4.29
+
+Interpretation: In this reviewed-order subset, late orders had a lower
+average review score. This is an association, not proof that delivery
+timing alone caused the score difference.
+
+------------------------------------------------------------
+7. TOP 10 SELLERS BY PRODUCT REVENUE
+------------------------------------------------------------
+
+Rank  Seller_ID                          Seller_City          Orders  Revenue       Freight
+----  ---------------------------------  -------------------  ------  ------------  ----------
+1     4869f7a5dfa277a7dca6462dcf3b52b2   Guariba               1,132    229,472.63   20,168.07
+2     53243585a1d6dc2643021fd1853d8905   Lauro de Freitas        358    222,776.05   13,080.63
+3     4a3ca9315b744ce9f8e9374361493884   Ibitinga              1,806    200,472.92   35,067.04
+4     fa1c13f2614d7b5c4749cbc52fecda94   Sumaré                  585    194,042.03   10,042.70
+5     7c67e1448b00f6e969d365cea6b010ab   Itaquaquecetuba         982    187,923.89   51,612.55
+6     7e93a43ef30c4f03f38b393420bc753a   Barueri                 336    176,431.87    6,322.18
+7     da8622b14eb17ae2831f4ac5b9dab84a   Piracicaba            1,314    160,236.57   24,955.75
+8     7a67c85e85bb2ce8582c35f2203ad736   São Paulo             1,160    141,745.53   20,902.85
+9     1025f0e2d44d7041d6cf58b6550e0bfa   São Paulo               915    138,968.55   33,892.14
+10    955fee9216a65b617aa5c0531780ce60   São Paulo             1,287    135,171.70   25,430.98
+
+------------------------------------------------------------
+8. TOP 10 PRODUCT CATEGORIES BY PRODUCT REVENUE
+------------------------------------------------------------
+
+Category                 Orders   Items_Sold   Revenue
+-----------------------  -------  ----------   ------------
+health_beauty              8,836       9,670    1,258,681.34
+watches_gifts              5,624       5,991    1,205,005.68
+bed_bath_table             9,417      11,115    1,036,988.68
+sports_leisure             7,720       8,641      988,048.97
+computers_accessories      6,689       7,827      911,954.32
+furniture_decor            6,449       8,334      729,762.49
+cool_stuff                 3,632       3,796      635,290.85
+housewares                 5,884       6,964      632,248.66
+auto                       3,897       4,235      592,720.11
+garden_tools               3,518       4,347      485,256.46
+
+------------------------------------------------------------
+9. PAYMENT METHOD ANALYSIS
+------------------------------------------------------------
+
+payment_type   Total_Orders   Total_Payment_Value   Average_Payment
+-------------  ------------   -------------------   ---------------
+credit_card         76,505          12,542,084.19           163.32
+boleto              19,784           2,869,361.27           145.03
+voucher              3,866             379,436.87            65.70
+debit_card           1,528             217,989.79           142.57
+not_defined              3                   0.00             0.00
+
+Note: Orders are counted distinctly, while payment value and average
+payment are calculated over payment records. One order can have multiple
+payment records.
+
+------------------------------------------------------------
+10. SELLER DELIVERY PERFORMANCE
+Top 15 sellers by raw late-delivery count; sellers with at least 50
+eligible delivered orders.
+
+Rank  Seller_ID                          Seller_City          Orders  Avg_Delivery_Days  Late
+----  ---------------------------------  -------------------  ------  -----------------  ----
+1     4a3ca9315b744ce9f8e9374361493884   Ibitinga              1,772        14.49         195
+2     1f50f920176fa81dab994f9023523100   São José do Rio Preto 1,399        15.81         148
+3     4869f7a5dfa277a7dca6462dcf3b52b2   Guariba               1,124        15.06         130
+4     ea8482cd71df3c1969d7b9473ff13abc   São Paulo             1,132        13.32         118
+5     6560211a19b47992c3666cc44a7e94c0   São Paulo             1,819         9.63         117
+6     cc419e0650a3c5ba77189a1882b7556a   Santo André           1,651        11.59         101
+7     da8622b14eb17ae2831f4ac5b9dab84a   Piracicaba            1,311        11.19         100
+8     7c67e1448b00f6e969d365cea6b010ab   Itaquaquecetuba         973        22.34          98
+9     955fee9216a65b617aa5c0531780ce60   São Paulo             1,261        10.77          98
+10    8b321bb669392f5163d04c59e235e066   São Paulo               930        12.67          97
+11    1025f0e2d44d7041d6cf58b6550e0bfa   São Paulo               910        12.39          92
+12    06a2c3af7b3aee5d69171b0e14f0ee87   São Luís                389        17.73          90
+13    620c87c171fb2a6dd6e8bb4dec959fc6   Petrópolis              722        12.90          72
+14    7a67c85e85bb2ce8582c35f2203ad736   São Paulo             1,145        11.20          68
+15    7d13fca15225358621be4086e1eb0964   Ribeirão Preto          558        15.73          68
+
+Note: Delivery outcomes are order-level. An order may contain items from
+multiple sellers, so this result does not prove that a seller alone caused
+a late delivery.
+
+------------------------------------------------------------
+11. RFM CUSTOMER SEGMENTATION
+------------------------------------------------------------
+
+Customer_Segment       Customer_Count   Average_Spending
+---------------------  --------------   ----------------
+Potential Customers          21,883              54.75
+At Risk                      21,883             242.12
+Loyal Customers              18,966             177.49
+Lost / Inactive              15,461              55.83
+Champions                    15,164             309.73
+
+Total customers in RFM output: 93,357
+
+RFM interpretation:
+- Champions: relatively recent, frequent and high-spending customers.
+- Loyal Customers: relatively recent and frequent customers.
+- At Risk: less recent customers with comparatively higher frequency.
+- Lost / Inactive: less recent customers with comparatively lower frequency.
+- Potential Customers: customers not captured by the other segment rules.
+
+The RFM population contains customers with delivered orders and payment
+records. It is smaller than the full customer table. The quintile-based
+segment rules are project-defined classifications, not universal labels.
+
+============================================================
+END OF RESULTS
+============================================================
