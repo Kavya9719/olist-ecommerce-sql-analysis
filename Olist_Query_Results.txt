@@ -22,8 +22,8 @@ IMPORTANT NOTES
 1. OVERALL MARKETPLACE PERFORMANCE
 ------------------------------------------------------------
 
-Total_Orders          : 98,666
-Total_Customers       : 98,666
+Orders_With_Items         : 98,666
+Customers_With_Items      : 98,666
 Total_Product_Revenue : 13,591,643.70
 Total_Freight         : 2,251,909.54
 Average_Item_Value    : 120.65
@@ -84,12 +84,13 @@ Month      Total_Orders   Revenue
 ------------------------------------------------------------
 
 Delivered_Orders             : 96,478
-Late_Deliveries               : 7,826
+Late_Deliveries               : 6,534
 Average_Days_Vs_Estimate      : -11.18
 
-Interpretation: 7,826 delivered orders were later than the estimated
-delivery date. The average of -11.18 days means delivery was, on average,
-11.18 days earlier than the estimated date.
+Interpretation: Out of 96,478 delivered orders, 6,534 were delivered
+after the estimated delivery date (based on calendar dates).
+On average, orders were delivered 11.18 days before the estimated
+delivery date.
 
 ------------------------------------------------------------
 6. CUSTOMER SATISFACTION VS DELIVERY
@@ -97,11 +98,12 @@ delivery date. The average of -11.18 days means delivery was, on average,
 
 Delivery_Result   Total_Orders   Average_Review_Score
 ----------------  ------------   --------------------
-Late                    7,661           2.57
-On Time                88,171           4.29
+Late                    6,381           2.27
+On Time                89,451           4.29
 
-Interpretation: In this reviewed-order subset, late orders had a lower
-average review score. This is an association, not proof that delivery
+Interpretation: In this reviewed-order subset, late-delivered orders
+received an average review score of 2.27, compared with 4.29 for
+on-time orders. This is an association, not proof that delivery
 timing alone caused the score difference.
 
 ------------------------------------------------------------
@@ -159,27 +161,27 @@ payment records.
 Top 15 sellers by raw late-delivery count; sellers with at least 50
 eligible delivered orders.
 
-Rank  Seller_ID                          Seller_City          Orders  Avg_Delivery_Days  Late
-----  ---------------------------------  -------------------  ------  -----------------  ----
-1     4a3ca9315b744ce9f8e9374361493884   Ibitinga              1,772        14.49         195
-2     1f50f920176fa81dab994f9023523100   São José do Rio Preto 1,399        15.81         148
-3     4869f7a5dfa277a7dca6462dcf3b52b2   Guariba               1,124        15.06         130
-4     ea8482cd71df3c1969d7b9473ff13abc   São Paulo             1,132        13.32         118
-5     6560211a19b47992c3666cc44a7e94c0   São Paulo             1,819         9.63         117
-6     cc419e0650a3c5ba77189a1882b7556a   Santo André           1,651        11.59         101
-7     da8622b14eb17ae2831f4ac5b9dab84a   Piracicaba            1,311        11.19         100
-8     7c67e1448b00f6e969d365cea6b010ab   Itaquaquecetuba         973        22.34          98
-9     955fee9216a65b617aa5c0531780ce60   São Paulo             1,261        10.77          98
-10    8b321bb669392f5163d04c59e235e066   São Paulo               930        12.67          97
-11    1025f0e2d44d7041d6cf58b6550e0bfa   São Paulo               910        12.39          92
-12    06a2c3af7b3aee5d69171b0e14f0ee87   São Luís                389        17.73          90
-13    620c87c171fb2a6dd6e8bb4dec959fc6   Petrópolis              722        12.90          72
-14    7a67c85e85bb2ce8582c35f2203ad736   São Paulo             1,145        11.20          68
-15    7d13fca15225358621be4086e1eb0964   Ribeirão Preto          558        15.73          68
+Seller_ID                         Seller_City       Total_Orders  Average_Delivery_Days  Late_Deliveries
+--------------------------------  ----------------  ------------  ---------------------  --------------
+4a3ca9315b744ce9f8e9374361493884  ibitinga          1772          14.49                  172
+1f50f920176fa81dab994f9023523100  sao jose do rio preto 1399       15.81                  124
+4869f7a5dfa277a7dca6462dcf3b52b2  guariba           1124          15.06                  118
+6560211a19b47992c3666cc44a7e94c0  sao paulo         1819           9.63                   96
+ea8482cd71df3c1969d7b9473ff13abc  sao paulo         1132          13.32                   96
+7c67e1448b00f6e969d365cea6b010ab  itaquaquecetuba    973          22.34                   89
+cc419e0650a3c5ba77189a1882b7556a  santo andre       1651          11.59                   87
+da8622b14eb17ae2831f4ac5b9dab84a  piracicaba        1311          11.19                   87
+8b321bb669392f5163d04c59e235e066  sao paulo          930          12.67                   81
+955fee9216a65b617aa5c0531780ce60  sao paulo         1261          10.77                   77
+06a2c3af7b3aee5d69171b0e14f0ee87  sao luis           389          17.73                   74
+1025f0e2d44d7041d6cf58b6550e0bfa  sao paulo          910          12.39                   72
+7d13fca15225358621be4086e1eb0964  ribeirao preto     558          15.73                   64
+620c87c171fb2a6dd6e8bb4dec959fc6  petropolis         722          12.90                   63
+7a67c85e85bb2ce8582c35f2203ad736  sao paulo         1145          11.20                   60
 
-Note: Delivery outcomes are order-level. An order may contain items from
-multiple sellers, so this result does not prove that a seller alone caused
-a late delivery.
+Interpretation: Seller delivery performance varies across the
+marketplace. The results identify sellers with the highest number
+of late deliveries among sellers with at least 50 delivered orders.
 
 ------------------------------------------------------------
 11. RFM CUSTOMER SEGMENTATION
