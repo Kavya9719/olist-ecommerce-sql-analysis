@@ -93,8 +93,8 @@ SELECT
     COUNT(*) AS Delivered_Orders,
     SUM(
         CASE
-            WHEN julianday(order_delivered_customer_date) >
-                 julianday(order_estimated_delivery_date)
+            WHEN date(order_delivered_customer_date) >
+                 date(order_estimated_delivery_date)
             THEN 1
             ELSE 0
         END
@@ -121,8 +121,8 @@ WITH Delivery_Status AS (
     SELECT
         order_id,
         CASE
-            WHEN julianday(order_delivered_customer_date) >
-                 julianday(order_estimated_delivery_date)
+           WHEN date(order_delivered_customer_date) >
+                date(order_estimated_delivery_date)
             THEN 'Late'
             ELSE 'On Time'
         END AS Delivery_Result
@@ -234,8 +234,8 @@ SELECT
     ), 2) AS Average_Delivery_Days,
     SUM(
         CASE
-            WHEN julianday(so.order_delivered_customer_date) >
-                 julianday(so.order_estimated_delivery_date)
+          WHEN date(so.order_delivered_customer_date) >
+               date(so.order_estimated_delivery_date)
             THEN 1 ELSE 0
         END
     ) AS Late_Deliveries
@@ -304,3 +304,4 @@ SELECT
 FROM Segments
 GROUP BY Customer_Segment
 ORDER BY Customer_Count DESC;
+
